@@ -76,7 +76,7 @@ function GoalCard({ goal: g }: { goal: Goal }) {
   )
 }
 export function AreaPage({ area }: { area: Area }) {
-  const { s, stats, open } = useLife()
+  const { s, stats, open, go } = useLife()
   const [archived, set] = useState(false)
   const goals = s.goals.filter((g) => g.area === area && g.archived === archived)
   return (
@@ -85,7 +85,14 @@ export function AreaPage({ area }: { area: Area }) {
         name={s.areas[area].icon + ' ' + s.areas[area].name}
         sub={stats.xp[area] + ' XP acumulados'}
       >
-        <NewGoal area={area} />
+        <div className="row wrap">
+          {area === 'bank' && (
+            <button className="btn quiet" onClick={() => go('finance')}>
+              Abrir Finanças ↗
+            </button>
+          )}
+          <NewGoal area={area} />
+        </div>
       </Title>
       <div className="tabs">
         <button aria-pressed={!archived} onClick={() => set(false)}>

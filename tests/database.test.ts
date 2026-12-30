@@ -32,7 +32,8 @@ test('SQL em PostgreSQL local com auth e storage simulados: RLS, fotos, concorr√
       u,
       JSON.stringify(data),
     ])
-  await insert(a, s)
+  const { finance, ...old } = s
+  await insert(a, old)
   await assert.rejects(insert(b, s), /row-level security/)
   const write = (user: string) =>
     db.query("insert into storage.objects values ('lud-fotos-v1',$1)", [
@@ -50,6 +51,11 @@ test('SQL em PostgreSQL local com auth e storage simulados: RLS, fotos, concorr√
   await assert.rejects(edit(invalid), /check constraint/)
   assert.equal((await edit(s)).rows.length, 1)
   assert.equal((await edit(s)).rows.length, 0)
+  const saved = (await db.query<{ data: typeof s }>('select data from public.lud_diaries')).rows[0]
+    .data
+  assert.deepEqual(saved.finance, finance)
+  assert.deepEqual(saved.goals, old.goals)
+  assert.deepEqual(saved.logs, old.logs)
   await db.exec(`set lud.uid='${b}'`)
   assert.equal((await db.query('select * from public.lud_diaries')).rows.length, 0)
   assert.equal((await db.query('select * from storage.objects')).rows.length, 0)

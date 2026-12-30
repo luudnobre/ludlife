@@ -35,8 +35,9 @@ import {
 } from './model'
 import { type Uploads, compress, getPhoto } from './storage'
 
-export type Page = Area | 'home' | 'year' | 'now' | 'board' | 'wishes' | 'settings'
+export type Page = Area | 'finance' | 'home' | 'year' | 'now' | 'board' | 'wishes' | 'settings'
 export type Dialog =
+  | import('./finance/data').Editor
   | { type: 'goal'; goal: Goal }
   | { type: 'vision'; item?: Vision; area?: Area }
   | { type: 'wish'; item?: Wish }

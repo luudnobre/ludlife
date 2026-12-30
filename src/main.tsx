@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { useState, useRef, useEffect, useLayoutEffect, useMemo, type ReactNode } from 'react'
 import {
   Flower2,
+  Wallet,
   LayoutGrid,
   CalendarDays,
   Sparkles,
@@ -23,6 +24,9 @@ import { Gallery, Wishes, VisionForm, WishForm } from './memories'
 import { Settings, theme } from './settings'
 import { Login, Logo } from './auth'
 import './style.css'
+import { Finance } from './finance/Finance'
+import { FinanceForm } from './finance/Editor'
+import './finance/finance.css'
 
 function Links({ page }: { page: Page }) {
   const { s, go } = useLife()
@@ -38,6 +42,7 @@ function Links({ page }: { page: Page }) {
         {nav('home', <LayoutGrid />, 'Visão geral')}
         {nav('year', <CalendarDays />, 'Meu ano')}
         {nav('now', <Sparkles />, 'Lud Now')}
+        {nav('finance', <Wallet />, 'Finanças')}
       </section>
       <section>
         <p className="cap">Minhas áreas</p>
@@ -54,6 +59,8 @@ function Links({ page }: { page: Page }) {
 }
 function Pop({ dlg, page }: { dlg: Dialog; page: Page }) {
   switch (dlg.type) {
+    case 'finance':
+      return <FinanceForm key={dlg.section} editor={dlg} />
     case 'menu':
       return (
         <Modal title="Menu">
@@ -86,6 +93,8 @@ function Pop({ dlg, page }: { dlg: Dialog; page: Page }) {
 }
 function Content({ page }: { page: Page }) {
   switch (page) {
+    case 'finance':
+      return <Finance />
     case 'home':
       return <Dashboard />
     case 'year':

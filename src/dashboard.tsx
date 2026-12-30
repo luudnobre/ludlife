@@ -1,3 +1,4 @@
+import { FinanceLink } from './finance/Finance'
 import { useState, useMemo } from 'react'
 import {
   ArrowUpRight,
@@ -488,7 +489,12 @@ export function Dashboard({ annual = false }: { annual?: boolean }) {
         <Monthly year={year} />
         <Breakdown year={year} />
       </div>
-      {!annual && <Reminders />}
+      {!annual && (
+        <>
+          <FinanceLink />
+          <Reminders />
+        </>
+      )}
     </div>
   )
 }

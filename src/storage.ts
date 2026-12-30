@@ -58,6 +58,10 @@ export async function save(user: string, row: Row, draft: Life) {
       .eq('revision', row.revision)
       .select('revision')
       .maybeSingle()
+    if (r.error?.code === '23514')
+      throw Error(
+        'O banco recusou os dados. Confira os campos e o limite de 5 MB do diário. Faça um backup antes de reduzir o histórico.',
+      )
     if (r.error)
       throw Error(
         'Não foi possível confirmar a gravação. Confira a conexão e recarregue para verificar o que ficou salvo.',

@@ -1,3 +1,5 @@
+import { ledgerSchema, emptyLedger } from './finance/ledger'
+import { sampleLedger } from './finance/data'
 import { z } from 'zod'
 
 export const AREAS = ['estudos', 'corpo', 'business', 'bank', 'espiritual', 'mental'] as const
@@ -118,6 +120,7 @@ const prefs = z.object({
 export const schema = z
   .object({
     format: z.literal(1),
+    finance: ledgerSchema.default(emptyLedger),
     profile: prefs,
     areas: z.record(areaId, areaSchema),
     goals: z.array(goalSchema).max(500),
@@ -146,6 +149,7 @@ export type Vision = z.infer<typeof visionSchema>
 export type Note = z.infer<typeof noteSchema>
 export const blank = (name = 'Lud'): Life => ({
   format: 1,
+  finance: emptyLedger(),
   profile: {
     name,
     palette: 'plum',
@@ -241,6 +245,7 @@ export function suggestions(start: string) {
 export function demo(now = today()): Life {
   const s = blank()
   s.example = true
+  s.finance = sampleLedger(now)
   const start = shift(now, -215)
   s.goals = [
     newGoal('estudos', start, 'Inglês fluente', 'Estudar inglês por 30 min', 20),

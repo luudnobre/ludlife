@@ -1,3 +1,4 @@
+import { hasData } from './finance/data'
 import { useState, useRef, useLayoutEffect } from 'react'
 import { Download, Upload, Check, Moon, Sun, LogOut } from 'lucide-react'
 import { AREAS, blank, palette, type Life } from './model'
@@ -31,13 +32,23 @@ export function Settings() {
     start(true)
     try {
       const { data, files } = await restore(f)
+      const preserve = hasData(s.finance) && !hasData(data.finance)
+      if (preserve) data.finance = s.finance
       if (
         !confirm(
           'Substituir os dados atuais por este backup com ' +
             data.goals.length +
             ' metas e ' +
             data.visions.length +
-            ' sonhos? Faça uma cópia antes de continuar.',
+            ' sonhos? ' +
+            (preserve
+              ? 'O arquivo não tem finanças. Vou manter as finanças atuais. '
+              : 'As finanças serão substituídas pelos ' +
+                data.finance.moves.length +
+                ' lançamentos e ' +
+                data.finance.books.length +
+                ' cadastros do arquivo. ') +
+            'Faça uma cópia antes de continuar.',
         )
       )
         return
@@ -221,8 +232,9 @@ export function Settings() {
           {api
             ? 'Conta conectada ao Supabase.'
             : 'Modo local. Os dados ficam apenas neste navegador.'}{' '}
-          O backup inclui anotações e fotos privadas. Guarde em local seguro, fora da pasta do
-          projeto. Importar substitui o diário atual.
+          O backup inclui finanças, anotações e fotos privadas. Guarde em local seguro, fora da
+          pasta do projeto. Importar substitui o diário atual. Cópias sem dados financeiros mantêm
+          as finanças existentes.
         </p>
         <div className="row wrap">
           <button
